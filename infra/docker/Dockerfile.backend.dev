@@ -1,0 +1,21 @@
+# Build stage
+FROM golang:1.25 AS builder
+
+WORKDIR /app
+
+# COPY apps/backend/go.mod apps/backend/go.sum ./
+# RUN go mod download
+
+# COPY apps/backend/ ./
+
+# RUN go generate ./ent
+# RUN CGO_ENABLED=0 go build -o /app/server cmd/main.go
+
+# # Run stage
+# FROM gcr.io/distroless/static
+
+# COPY --from=builder /app/server /server
+
+# EXPOSE 8080
+
+# ENTRYPOINT ["/server"]

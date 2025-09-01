@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tasklogue
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.backend.dev
+    working_dir: /app
+    volumes:
+      - ../../apps/backend:/app
+    ports:
+      - "3001:3001"
+    depends_on:
+      - db
+    tty: true
+    environment:
+      DATABASE_URL: postgres://postgres:password@db:5432/tasklogue?sslmode=disable
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.frontend.dev
+    working_dir: /app
+    volumes:
+      - ../../apps/frontend:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    tty: true
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080
+
+volumes:
+  pgdata:
