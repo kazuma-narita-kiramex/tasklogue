@@ -117,7 +117,14 @@ docker compose -f infra/docker/docker-compose.yml up -d
 ### DB マイグレーション（例: migrate使用時）
 
 ```bash
-migrate -path ./migrations -database postgres://user:pass@localhost:5432/tasklogue up
+cd app/backend
+atlas migrate apply --env local
+```
+
+### コンテナログイン
+
+```bash
+docker compose -f infra/docker/docker-compose.yml exec backend bash
 ```
 
 ---

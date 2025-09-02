@@ -1,0 +1,55 @@
+# ===================
+# Node.js / frontend
+# ===================
+apps/frontend/node_modules/
+apps/frontend/.vite/
+apps/frontend/.pnpm-store/
+apps/frontend/dist/
+apps/frontend/.env.local
+apps/frontend/.DS_Store
+
+# VSCode / EditorConfig
+.vscode/
+.idea/
+.editorconfig
+*.code-workspace
+
+# pnpm / lock
+apps/frontend/pnpm-lock.yaml
+
+# ===================
+# Go / backend
+# ===================
+# apps/backend/ent/entc.go
+# apps/backend/ent/generated.go
+# apps/backend/ent/hooks/
+# apps/backend/ent/migrate/
+# apps/backend/ent/client.go
+# apps/backend/ent/internal/
+apps/backend/.DS_Store
+apps/backend/.env.local
+
+# Ent artifact（safe side: ignore generated code if using go generate）
+# apps/backend/ent/*.go
+
+# Go build artifacts
+apps/backend/bin/
+apps/backend/tmp/
+apps/backend/*.test
+*.out
+*.exe
+*.log
+
+# Go module cache
+/pkg/
+
+# Air reload config
+apps/backend/.air.toml
+
+# ===================
+# OS
+# ===================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
