@@ -43,9 +43,6 @@ apps/backend/*.test
 # Go module cache
 /pkg/
 
-# Air reload config
-apps/backend/.air.toml
-
 # ===================
 # OS
 # ===================

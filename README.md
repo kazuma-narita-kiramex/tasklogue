@@ -50,7 +50,7 @@ my-monorepo/
 │       ├── internal/
 │       │   ├── handler/     # HTTPルーティング層
 │       │   ├── service/     # ビジネスロジック層
-│       │   └── repository/  # ent によるDBアクセスロジック
+│       │   └── client/      # 外部サービスのAPIクライアント
 │       ├── ent/             # entコード生成ディレクトリ（自動生成）
 │       ├── ent/schema/      # スキーマ定義（Task, Categoryなど）
 │       └── go.mod
@@ -93,25 +93,13 @@ my-monorepo/
 
 ## ローカル開発手順（例）
 
-### フロントエンド起動
-
-```bash
-cd apps/frontend
-pnpm install
-pnpm dev
-```
-
-### バックエンド（API）起動
-
-```bash
-cd apps/backend
-go run cmd/api/main.go
-```
-
 ### DB & 周辺サービス（Docker）
 
 ```bash
 docker compose -f infra/docker/docker-compose.yml up -d
+
+# ログ
+docker compose -f infra/docker/docker-compose.yml logs -f
 ```
 
 ### DB マイグレーション（例: migrate使用時）

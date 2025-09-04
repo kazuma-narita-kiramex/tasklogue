@@ -12,6 +12,8 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
+	"local.package/main/ent/category"
+	"local.package/main/ent/task"
 	"local.package/main/ent/todo"
 )
 
@@ -73,7 +75,9 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			todo.Table: todo.ValidColumn,
+			category.Table: category.ValidColumn,
+			task.Table:     task.ValidColumn,
+			todo.Table:     todo.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

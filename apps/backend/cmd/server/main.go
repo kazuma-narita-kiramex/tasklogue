@@ -7,11 +7,10 @@ import (
 
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
-	"local.package/main/ent"
-	"local.package/main/internal/handler"
-
 	"github.com/gin-gonic/gin"
 	_ "github.com/lib/pq"
+	"local.package/main/ent"
+	"local.package/main/internal/handler"
 )
 
 func main() {

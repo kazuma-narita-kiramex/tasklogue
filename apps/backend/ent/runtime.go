@@ -5,7 +5,9 @@ package ent
 import (
 	"time"
 
+	"local.package/main/ent/category"
 	"local.package/main/ent/schema"
+	"local.package/main/ent/task"
 	"local.package/main/ent/todo"
 )
 
@@ -13,6 +15,54 @@ import (
 // (default values, validators, hooks and policies) and stitches it
 // to their package variables.
 func init() {
+	categoryFields := schema.Category{}.Fields()
+	_ = categoryFields
+	// categoryDescName is the schema descriptor for name field.
+	categoryDescName := categoryFields[0].Descriptor()
+	// category.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	category.NameValidator = categoryDescName.Validators[0].(func(string) error)
+	// categoryDescSortOrder is the schema descriptor for sort_order field.
+	categoryDescSortOrder := categoryFields[3].Descriptor()
+	// category.DefaultSortOrder holds the default value on creation for the sort_order field.
+	category.DefaultSortOrder = categoryDescSortOrder.Default.(int)
+	// categoryDescIsActive is the schema descriptor for is_active field.
+	categoryDescIsActive := categoryFields[4].Descriptor()
+	// category.DefaultIsActive holds the default value on creation for the is_active field.
+	category.DefaultIsActive = categoryDescIsActive.Default.(bool)
+	// categoryDescCreatedAt is the schema descriptor for created_at field.
+	categoryDescCreatedAt := categoryFields[5].Descriptor()
+	// category.DefaultCreatedAt holds the default value on creation for the created_at field.
+	category.DefaultCreatedAt = categoryDescCreatedAt.Default.(func() time.Time)
+	// categoryDescUpdatedAt is the schema descriptor for updated_at field.
+	categoryDescUpdatedAt := categoryFields[6].Descriptor()
+	// category.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	category.DefaultUpdatedAt = categoryDescUpdatedAt.Default.(func() time.Time)
+	// category.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	category.UpdateDefaultUpdatedAt = categoryDescUpdatedAt.UpdateDefault.(func() time.Time)
+	taskFields := schema.Task{}.Fields()
+	_ = taskFields
+	// taskDescWorkDate is the schema descriptor for work_date field.
+	taskDescWorkDate := taskFields[1].Descriptor()
+	// task.DefaultWorkDate holds the default value on creation for the work_date field.
+	task.DefaultWorkDate = taskDescWorkDate.Default.(func() time.Time)
+	// taskDescTaskName is the schema descriptor for task_name field.
+	taskDescTaskName := taskFields[2].Descriptor()
+	// task.TaskNameValidator is a validator for the "task_name" field. It is called by the builders before save.
+	task.TaskNameValidator = taskDescTaskName.Validators[0].(func(string) error)
+	// taskDescWorkHours is the schema descriptor for work_hours field.
+	taskDescWorkHours := taskFields[3].Descriptor()
+	// task.WorkHoursValidator is a validator for the "work_hours" field. It is called by the builders before save.
+	task.WorkHoursValidator = taskDescWorkHours.Validators[0].(func(float64) error)
+	// taskDescCreatedAt is the schema descriptor for created_at field.
+	taskDescCreatedAt := taskFields[5].Descriptor()
+	// task.DefaultCreatedAt holds the default value on creation for the created_at field.
+	task.DefaultCreatedAt = taskDescCreatedAt.Default.(func() time.Time)
+	// taskDescUpdatedAt is the schema descriptor for updated_at field.
+	taskDescUpdatedAt := taskFields[6].Descriptor()
+	// task.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	task.DefaultUpdatedAt = taskDescUpdatedAt.Default.(func() time.Time)
+	// task.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	task.UpdateDefaultUpdatedAt = taskDescUpdatedAt.UpdateDefault.(func() time.Time)
 	todoFields := schema.Todo{}.Fields()
 	_ = todoFields
 	// todoDescTitle is the schema descriptor for title field.

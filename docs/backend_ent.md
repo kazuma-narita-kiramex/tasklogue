@@ -114,7 +114,7 @@ cd apps/backend
 atlasコマンドの実行。
 
 ```bash
-atlas migrate diff create_users \
+atlas migrate diff migrate \
   --dir "file://migrations" \
   --to "ent://ent/schema" \
   --dev-url "docker://postgres/17/test?search_path=public"
