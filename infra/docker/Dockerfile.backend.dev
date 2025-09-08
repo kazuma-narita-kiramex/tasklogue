@@ -4,7 +4,8 @@ FROM golang:1.25 AS builder
 WORKDIR /app
 
 RUN go install entgo.io/ent/cmd/ent@latest && \
-    go install github.com/air-verse/air@latest
+    go install github.com/air-verse/air@latest && \
+    go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest
 
 COPY apps/backend/go.mod apps/backend/go.sum ./
 RUN go mod download
