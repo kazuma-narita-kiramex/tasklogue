@@ -118,8 +118,41 @@ paths:
   /tasks:
     get:
       summary: 全てのタスクを取得
-      description: ID順にソートされた全てのタスクのリストを取得
+      description: ID順にソートされた全てのタスクのリストを取得。work_dateとcategory_idで絞り込み可能
       operationId: listTasks
+      parameters:
+        - name: work_date
+          in: query
+          required: false
+          description: 作業日で絞り込み（YYYY-MM-DD形式）
+          schema:
+            type: string
+            format: date
+            example: "2023-12-01"
+        - name: work_date_from
+          in: query
+          required: false
+          description: 作業日の開始日で絞り込み（YYYY-MM-DD形式）
+          schema:
+            type: string
+            format: date
+            example: "2023-12-01"
+        - name: work_date_to
+          in: query
+          required: false
+          description: 作業日の終了日で絞り込み（YYYY-MM-DD形式）
+          schema:
+            type: string
+            format: date
+            example: "2023-12-31"
+        - name: category_id
+          in: query
+          required: false
+          description: カテゴリIDで絞り込み
+          schema:
+            type: integer
+            format: int32
+            example: 1
       responses:
         '200':
           description: タスクのリスト

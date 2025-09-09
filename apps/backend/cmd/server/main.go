@@ -7,6 +7,7 @@ import (
 
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	_ "github.com/lib/pq"
 	"local.package/main/ent"
@@ -33,6 +34,7 @@ func main() {
 	}
 
 	r := gin.Default()
+	r.Use(cors.Default())
 	handler.RegisterRoutes(r, client)
 
 	port := os.Getenv("PORT")

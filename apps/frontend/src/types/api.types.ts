@@ -85,7 +85,7 @@ export interface paths {
         };
         /**
          * 全てのタスクを取得
-         * @description ID順にソートされた全てのタスクのリストを取得
+         * @description ID順にソートされた全てのタスクのリストを取得。work_dateとcategory_idで絞り込み可能
          */
         get: operations["listTasks"];
         put?: never;
@@ -632,7 +632,16 @@ export interface operations {
     };
     listTasks: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 作業日で絞り込み（YYYY-MM-DD形式） */
+                work_date?: string;
+                /** @description 作業日の開始日で絞り込み（YYYY-MM-DD形式） */
+                work_date_from?: string;
+                /** @description 作業日の終了日で絞り込み（YYYY-MM-DD形式） */
+                work_date_to?: string;
+                /** @description カテゴリIDで絞り込み */
+                category_id?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
