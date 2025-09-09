@@ -25,13 +25,15 @@ services:
     working_dir: /app
     volumes:
       - ../../apps/frontend:/app
+      - ../../apps/backend/openapi:/backend/openapi
     ports:
-      - "3000:3000"
+      - "3000:5173"
     depends_on:
       - backend
     tty: true
     environment:
       VITE_API_BASE_URL: http://localhost:8080
+    command: pnpm dev:docker
   db:
     image: postgres:17
     restart: unless-stopped
@@ -46,6 +48,7 @@ services:
   swagger-ui:
     image: swaggerapi/swagger-ui
     container_name: "swagger-ui"
+    platform: linux/amd64
     ports:
       - "8002:8080"
     volumes:
@@ -56,6 +59,7 @@ services:
   swagger-api:
     image: stoplight/prism:3
     container_name: "swagger-api"
+    platform: linux/amd64
     ports:
       - "8003:4010"
     command: mock -h 0.0.0.0 /openapi.yaml

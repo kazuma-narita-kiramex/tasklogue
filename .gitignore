@@ -50,3 +50,5 @@ apps/backend/*.test
 Thumbs.db
 ehthumbs.db
 desktop.ini
+
+frontend-sample

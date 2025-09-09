@@ -113,6 +113,7 @@ atlas migrate apply --env local
 
 ```bash
 docker compose -f infra/docker/docker-compose.yml exec backend bash
+docker compose -f infra/docker/docker-compose.yml exec frontend sh
 ```
 
 ---
